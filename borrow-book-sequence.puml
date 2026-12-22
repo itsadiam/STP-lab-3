@@ -1,0 +1,22 @@
+@startuml
+actor Librarian
+participant "member : Member" as M
+participant "book : Book" as B
+participant "loan : Loan" as L
+
+Librarian -> M : borrowBook(book)
+activate M
+M -> B : isAvailable()
+activate B
+B --> M : true or false
+deactivate B
+
+alt book is available
+  create L
+  M -> L : <<create>>
+  M --> Librarian : loan
+else book is not available
+  M --> Librarian : loan refused
+end
+deactivate M
+@enduml

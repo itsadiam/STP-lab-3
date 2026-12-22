@@ -1,0 +1,24 @@
+@startuml 
+ 
+class Student { 
+    -id: int 
+    -name: String 
+    +register() 
+} 
+ 
+class Course { 
+    -courseId: int 
+    -courseName: String 
+    +addStudent() 
+} 
+ 
+class Teacher { 
+    -teacherId: int 
+    -name: String 
+    +teach() 
+} 
+ 
+Student "*" -- "*" Course : enrolls 
+Teacher "1" -- "*" Course : teaches 
+ 
+@enduml 
